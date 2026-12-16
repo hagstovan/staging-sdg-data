@@ -43,63 +43,56 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r scripts/requirements.txt
+ 
+      # - name: Test PX URLs
+      #   run: |
+      #     python - <<'PY'
+      #     import yaml
+      #     import urllib.request
+      #     import urllib.error
 
-      - name: Get public IP address
-        run: |
-          echo "GitHub Actions public IPv4 address:"
-          curl -4 -fsS https://api.ipify.org
-          echo ""
+      #     with open('indicator_id_map.yml', 'r', encoding='utf-8') as f:
+      #         data = yaml.safe_load(f)
 
-    
-      - name: Test PX URLs
-        run: |
-          python - <<'PY'
-          import yaml
-          import urllib.request
-          import urllib.error
+      #     failed_urls = []
 
-          with open('indicator_id_map.yml', 'r', encoding='utf-8') as f:
-              data = yaml.safe_load(f)
+      #     for url in data.keys():
+      #         if not isinstance(url, str) or not url.startswith(('http://', 'https://')):
+      #             continue
 
-          failed_urls = []
+      #         try:
+      #             req = urllib.request.Request(
+      #                 url,
+      #                 headers={'User-Agent': 'Mozilla/5.0'}
+      #             )
 
-          for url in data.keys():
-              if not isinstance(url, str) or not url.startswith(('http://', 'https://')):
-                  continue
+      #             with urllib.request.urlopen(req, timeout=30) as response:
+      #                 print(f"OK   {response.status} {url}", flush=True)
 
-              try:
-                  req = urllib.request.Request(
-                      url,
-                      headers={'User-Agent': 'Mozilla/5.0'}
-                  )
+      #         except urllib.error.HTTPError as e:
+      #             print(f"FAIL HTTP {e.code}: {url}", flush=True)
+      #             failed_urls.append(url)
 
-                  with urllib.request.urlopen(req, timeout=30) as response:
-                      print(f"OK   {response.status} {url}", flush=True)
+      #         except Exception as e:
+      #             print(f"FAIL {url}: {e}", flush=True)
+      #             failed_urls.append(url)
 
-              except urllib.error.HTTPError as e:
-                  print(f"FAIL HTTP {e.code}: {url}", flush=True)
-                  failed_urls.append(url)
+      #     print("\n--------------------------------")
 
-              except Exception as e:
-                  print(f"FAIL {url}: {e}", flush=True)
-                  failed_urls.append(url)
+      #     if failed_urls:
+      #         print(f"Found {len(failed_urls)} failing URLs:")
+      #         for url in failed_urls:
+      #             print(f"  {url}")
+      #     else:
+      #         print("All tested PX URLs responded successfully.")
 
-          print("\n--------------------------------")
-
-          if failed_urls:
-              print(f"Found {len(failed_urls)} failing URLs:")
-              for url in failed_urls:
-                  print(f"  {url}")
-          else:
-              print("All tested PX URLs responded successfully.")
-
-          print("--------------------------------")
-          PY
+      #     print("--------------------------------")
+      #     PY
 
 
-      - name: Build data
-        run: |
-          python scripts/build_data.py
+      # - name: Build data
+      #   run: |
+      #     python scripts/build_data.py
 
       - name: Place public files
         run: |
