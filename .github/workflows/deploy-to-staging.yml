@@ -90,25 +90,25 @@ jobs:
       #     PY
 
 
-      # - name: Build data
-      #   run: |
-      #     python scripts/build_data.py
+      - name: Build data
+        run: |
+          python scripts/build_data.py
 
-      # - name: Place public files
-      #   run: |
-      #     cp public/robots-staging.txt _site/robots.txt
+      - name: Place public files
+        run: |
+          cp public/robots-staging.txt _site/robots.txt
 
-      # - name: Deploy to GitHub Pages
-      #   uses: JamesIves/github-pages-deploy-action@3.7.1
-      #   with:
-      #     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      #     BRANCH: gh-pages
-      #     FOLDER: _site
-      #     CLEAN: true
+      - name: Deploy to GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@3.7.1
+        with:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: gh-pages
+          FOLDER: _site
+          CLEAN: true
 
-      # - name: Waiting 4 minutes for staging data deployment
-      #   run: |
-      #     sleep 240
+      - name: Waiting 4 minutes for staging data deployment
+        run: |
+          sleep 240
 
       - name: Rebuild site
         run: |
